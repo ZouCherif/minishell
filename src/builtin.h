@@ -2,12 +2,12 @@
   Projet minishell - Licence 3 Info - PSI 2023
   Nom : SAD SAOUD 
   Prénom : Farid
-  Num. étudiant : 22312283
+
   Groupe de projet :1-9
   Date :24/11/2024
   Nom : ZOUAOUI
   Prénom : Mohamed Cherif
-  Num. étudiant : 22313975
+
   Groupe de projet :1-9
   Date :24/11/2024
  
@@ -58,13 +58,13 @@ int cd(const char* path, int fderr);
   Ajout/modification d'une variable d'environnement.
  
   var : nom de la variable
-  value : valeur à lui donner
   fderr : le descripteur de la sortie d'erreur pour
           affichage éventuel
  
   Retourne le code de retour de l'appel système.
  */
-int export(const char* var, const char* value, int fderr);
+int export(const char* var, int fderr);
+int unset(const char* var, int fderr);
 
 /*
   Quitter le minishell

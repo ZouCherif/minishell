@@ -3,12 +3,12 @@
  
 Nom : SAD SAOUD 
 Prénom : Farid
-Num. étudiant : 22312283
+
 Groupe de projet :1-9
 Date :24/11/2024
 Nom : ZOUAOUI
 Prénom : Mohamed Cherif
-Num. étudiant : 22313975
+
 Groupe de projet :1-9
 Date :24/11/2024
 
@@ -17,6 +17,8 @@ Parsing de la ligne de commandes utilisateur (implémentation).
  */
 
 #include <stddef.h>
+#include <stdio.h>
+#include "parser.h"
 #include <string.h>
 #include <stdlib.h>
 #include <stdbool.h>

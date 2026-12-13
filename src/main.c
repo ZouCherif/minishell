@@ -3,12 +3,12 @@
  
 Nom : SAD SAOUD 
 Prénom : Farid
-Num. étudiant : 22312283
+
 Groupe de projet :1-9
 Date :24/11/2024
 Nom : ZOUAOUI
 Prénom : Mohamed Cherif
-Num. étudiant : 22313975
+
 Groupe de projet :1-9
 Date :24/11/2024
 
@@ -46,7 +46,7 @@ int main(int argc, char* argv[]) {
     
     // Lire une ligne dans cmdline - Attention fgets enregistre le \n final
     if (fgets(cmdline, MAX_LINE_SIZE, stdin)==NULL) break;
-    cmdline[strlen(cmdline)-1]='\0';
+    cmdline[strcspn(cmdline, "\n")]='\0';
     // Traiter la ligne de commande
     //   - supprimer les espaces en début et en fin de ligne
     trim(cmdline);

@@ -3,12 +3,12 @@
  
  Nom : SAD SAOUD 
 Prénom : Farid
-Num. étudiant : 22312283
+
 Groupe de projet :1-9
 Date :24/11/2024
 Nom : ZOUAOUI
 Prénom : Mohamed Cherif
-Num. étudiant : 22313975
+
 Groupe de projet :1-9
 Date :24/11/2024
 
@@ -18,6 +18,7 @@ Date :24/11/2024
 
 #ifndef _PARSER_H
 #define _PARSER_H
+#include <stddef.h>
 
 #define MAX_LINE_SIZE   1024
 #define MAX_CMD_SIZE    256

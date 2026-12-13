@@ -3,12 +3,12 @@
  
 Nom : SAD SAOUD 
 Prénom : Farid
-Num. étudiant : 22312283
+
 Groupe de projet :1-9
 Date :24/11/2024
 Nom : ZOUAOUI
 Prénom : Mohamed Cherif
-Num. étudiant : 22313975
+
 Groupe de projet :1-9
 Date :24/11/2024
 
@@ -18,6 +18,7 @@ Date :24/11/2024
  */
 #include <fcntl.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include <sys/wait.h>
 #include "cmd.h"

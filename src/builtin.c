@@ -3,21 +3,22 @@
   //Etudiant 1 : 
   Nom : SAD SAOUD 
   Prénom : Farid
-  Num. étudiant : 22312283
+
   Groupe de projet :1-9
   Date :24/11/2024
   Nom : ZOUAOUI
   Prénom : Mohamed Cherif
-  Num. étudiant : 22313975
+
   Groupe de projet :1-9
   Date :24/11/2024
   Gestion des commandes internes du minishell (implémentation).
 
  */
 
-#include "cmd.h"
-#include "string.h"
-#include "stdlib.h"
+#include "builtin.h"
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
 int is_builtin(const char* cmd) {
     // si cmd est l'une de ces commandes alors on retourne 0 pour dire vrai
     if (!strcmp(cmd,"cd")|| !strcmp(cmd,"export")|| !strcmp(cmd,"unset") || !strcmp(cmd,"exit"))
@@ -35,7 +36,8 @@ int builtin(cmd_t* cmd) {
         //On verifie si son contenu n'est pas vide
         if (cmd->argv[1] == NULL) {
             //pour que cd marche bien sans arguements il faut ajouter votre propre path
-            cmd->argv[1] = "/home/farid";
+            cmd->argv[1] = getenv("HOME");
+            if (!cmd->argv[1]) return 1;
         }
         // si tout est bien on fait appel a la fonction cd
         return (cd(cmd->argv[1], cmd->stderr));
@@ -43,7 +45,7 @@ int builtin(cmd_t* cmd) {
     if (strcmp(cmd->argv[0], "export") == 0) {
         
         //On verifie si son contenu n'est pas vide
-        if (cmd->argv[1] == NULL && cmd->argv[2]==NULL) {
+        if (cmd->argv[1] == NULL) {
             dprintf(cmd->stderr, "export contient deux arguments\n");
             return 1;
         }
@@ -54,7 +56,7 @@ int builtin(cmd_t* cmd) {
         return (unset(cmd->argv[1], cmd->stderr));
     }
     if (strcmp(cmd->argv[0], "exit") == 0) {
-        return (exit_shell(cmd->argv[1], cmd->stderr));
+        return exit_shell(cmd->argv[1] ? atoi(cmd->argv[1]) : 0, cmd->stderr);
     }
     return -1;  // Si la commande n'est pas reconnue.
 }
@@ -80,7 +82,8 @@ int export(const char* var, int fderr) {
         return 1; // Error
     }
     // Affecter la valeur "value" to the variable envirenement
-    if (setenv(var, getenv(var), 1) != 0) {
+    const char *value = getenv(var);
+    if (!value || setenv(var, value, 1) != 0) {
         dprintf(fderr, "Erreur dans la saisie de la variable envirenement\n");
         return 1; // Erreur
     }
@@ -89,7 +92,7 @@ int export(const char* var, int fderr) {
 
 int unset(const char* var, int fderr) {
   //Si la variable d'environnement n'existe pas on retourne un message d'erreur 
-  if(getenv(var)==NULL){
+  if(var == NULL || getenv(var)==NULL){
     write(fderr, "Variable n'existe pas\n", strlen("Variable n'existe pas\n"));
     return -1;
   }else{
